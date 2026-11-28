@@ -1,0 +1,966 @@
+```html
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6EFE6">
+<title>Mindfulness with Muskan</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-sandstone: #F6EFE6;
+  --bg-terracotta-mist: #EFE2D3;
+  --bg-paper: #FFFDF9;
+  --bg-neem: #DCE3D6;
+  --ink-kohl: #1D2432;
+  --ink-slate: #4E5563;
+  --accent-kumkum: #C84B31;
+  --accent-saffron: #E59A24;
+  --accent-saffron-soft: #FBEBD0;
+  --border-sand: #DFD2C3;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  background-color: #E8DFD3;
+  color: var(--ink-kohl);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent-kumkum);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--bg-sandstone);
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(229, 154, 36, 0.14) 0%, transparent 46%),
+    radial-gradient(circle at 12% 38%, rgba(200, 75, 49, 0.06) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C84B31' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M28 0L56 28L28 56L0 28Z'/%3E%3Ccircle cx='28' cy='28' r='6'/%3E%3C/g%3E%3C/svg%3E");
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  box-shadow: 0 24px 60px rgba(29, 36, 50, 0.12);
+}
+
+/* Header */
+.topbar {
+  padding: 20px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--accent-kumkum);
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-saffron);
+  box-shadow: 0 0 0 3px rgba(229, 154, 36, 0.25);
+  animation: dotBreathe 3.2s ease-in-out infinite;
+}
+
+.location-pill {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-slate);
+  background: rgba(255, 253, 249, 0.72);
+  border: 1px solid var(--border-sand);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Hero Section */
+.hero {
+  padding: 8px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.arch-stage {
+  position: relative;
+  width: 100%;
+  margin: 2px auto 0;
+}
+
+.arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* SVG & Hero Animations */
+.sun-disc {
+  transform-origin: 173px 38px;
+  animation: sunrise 1.5s cubic-bezier(0.2, 0.85, 0.25, 1) 0.2s both;
+}
+
+.sun-halo {
+  transform-origin: 173px 38px;
+  animation: sunCorona 4.5s ease-in-out 1.6s infinite;
+}
+
+.mandala-ring {
+  transform-origin: 173px 38px;
+  animation: slowSpin 36s linear infinite;
+}
+
+.arch-draw-outer {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: strokeDraw 1.35s cubic-bezier(0.55, 0, 0.2, 1) 0.1s both;
+}
+
+.arch-draw-inner {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: strokeDraw 1.35s cubic-bezier(0.55, 0, 0.2, 1) 0.35s both;
+}
+
+.arch-breathe {
+  transform-origin: 50% 100%;
+  animation: archBreathe 6.5s ease-in-out 2.2s infinite;
+}
+
+.portrait-reveal {
+  animation: portraitFade 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) 0.65s both;
+}
+
+.portrait-kenburns {
+  transform-origin: 173px 235px;
+  animation: kenBurns 14s ease-in-out 1.8s infinite alternate;
+}
+
+.mote-1 {
+  animation: floatMote 5.4s ease-in-out infinite;
+}
+
+.mote-2 {
+  animation: floatMote 6.8s ease-in-out 1.2s infinite reverse;
+}
+
+.mote-3 {
+  animation: floatMote 4.9s ease-in-out 0.6s infinite;
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.line-text {
+  display: block;
+  animation: lineUp 0.85s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+.rise-in {
+  animation: riseIn 0.8s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.85, 0.25, 1), transform 0.7s cubic-bezier(0.2, 0.85, 0.25, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typography */
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(36px, 10.5vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--ink-kohl);
+}
+
+.hero-title em {
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-kumkum);
+}
+
+.hero-sub {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-slate);
+}
+
+/* Buttons */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 16.5px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2.5px);
+}
+
+.btn:active {
+  transform: scale(0.975);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #EEA62B 0%, #DF8E16 100%);
+  color: var(--ink-kohl);
+  box-shadow: 0 10px 22px rgba(229, 154, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 14px 28px rgba(229, 154, 36, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.btn-secondary {
+  background: rgba(255, 253, 249, 0.75);
+  border: 1.75px solid var(--ink-kohl);
+  color: var(--ink-kohl);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-paper);
+}
+
+.btn-pulse {
+  animation: pulseGlow 2.6s ease-out infinite;
+}
+
+/* Marquee Band */
+.marquee-band {
+  background: var(--accent-kumkum);
+  color: var(--bg-paper);
+  overflow: hidden;
+  padding: 15px 0;
+  border-top: 1px solid rgba(255, 253, 249, 0.16);
+  border-bottom: 1px solid rgba(29, 36, 50, 0.12);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  align-items: center;
+  white-space: nowrap;
+  animation: marquee 24s linear infinite;
+}
+
+.marquee-band:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+/* How It Works */
+.how-section {
+  background: var(--bg-neem);
+  background-image: radial-gradient(circle at 90% 15%, rgba(255, 253, 249, 0.45) 0%, transparent 50%);
+  padding: 42px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border-radius: 0 0 36px 36px;
+  border-bottom: 1px solid rgba(29, 36, 50, 0.08);
+}
+
+.section-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 29px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ink-kohl);
+}
+
+.step-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.step-badge {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-kumkum);
+  color: var(--bg-paper);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(200, 75, 49, 0.24);
+}
+
+.step-title {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink-kohl);
+}
+
+.step-desc {
+  color: var(--ink-slate);
+  line-height: 1.48;
+  margin-top: 3px;
+  font-size: 15px;
+}
+
+/* Batches Section */
+.batches-section {
+  padding: 44px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.batch-card {
+  background: var(--bg-paper);
+  border: 1.5px solid var(--border-sand);
+  border-radius: 36px 36px 20px 20px;
+  padding: 24px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 8px 24px rgba(29, 36, 50, 0.05);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.batch-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-saffron);
+  box-shadow: 0 16px 32px rgba(29, 36, 50, 0.1);
+}
+
+.batch-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.batch-icon {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.batch-icon-morning {
+  background: var(--accent-saffron-soft);
+}
+
+.batch-icon-evening {
+  background: var(--bg-terracotta-mist);
+}
+
+.batch-name {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+}
+
+.batch-fee {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-kumkum);
+}
+
+.batch-meta {
+  color: var(--ink-slate);
+  line-height: 1.65;
+  font-size: 15.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.batch-btn {
+  min-height: 50px;
+  border-radius: 14px;
+  font-size: 15.5px;
+}
+
+/* Testimonials */
+.testimonials-section {
+  padding: 8px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote-card {
+  padding: 26px 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.quote-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(29, 36, 50, 0.14);
+}
+
+.quote-kumkum {
+  background: var(--accent-kumkum);
+  color: var(--bg-paper);
+  border-radius: 20px 20px 20px 42px;
+}
+
+.quote-kohl {
+  background: var(--ink-kohl);
+  color: var(--bg-paper);
+  border-radius: 20px 20px 42px 20px;
+}
+
+.quote-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18.5px;
+  line-height: 1.48;
+}
+
+.quote-author {
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* FAQ */
+.faq-section {
+  padding: 8px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  border-top: 1.5px solid var(--border-sand);
+  padding-top: 15px;
+}
+
+.faq-q {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--ink-kohl);
+}
+
+.faq-a {
+  color: var(--ink-slate);
+  line-height: 1.55;
+  margin-top: 5px;
+  font-size: 15.5px;
+}
+
+/* Footer Sunrise Dome */
+.footer-dome {
+  margin-top: auto;
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-kohl);
+  color: var(--bg-sandstone);
+  padding: 152px 24px 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 50% 50% 0 0 / 115px 115px 0 0;
+}
+
+.footer-sun {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  margin-left: -100px;
+}
+
+.footer-title {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  position: relative;
+  color: var(--bg-paper);
+}
+
+.btn-footer-outline {
+  border: 1.75px solid rgba(246, 239, 230, 0.75);
+  color: var(--bg-paper);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.btn-footer-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--bg-paper);
+}
+
+.preview-credit {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(246, 239, 230, 0.72);
+  position: relative;
+}
+
+/* Keyframes */
+@keyframes strokeDraw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes portraitFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.06) translateY(-4px); }
+}
+
+@keyframes archBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.022); }
+}
+
+@keyframes sunrise {
+  from { transform: translateY(72px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes sunCorona {
+  0%, 100% { transform: scale(1); opacity: 0.28; }
+  50% { transform: scale(1.28); opacity: 0.08; }
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatMote {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.75; }
+  50% { transform: translateY(-9px) scale(1.18); opacity: 1; }
+}
+
+@keyframes dotBreathe {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.3); opacity: 0.75; }
+}
+
+@keyframes lineUp {
+  from { transform: translateY(112%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes riseIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(229, 154, 36, 0.58); }
+  70% { box-shadow: 0 0 0 18px rgba(229, 154, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 154, 36, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page-shell">
+
+  <!-- Top Navigation Brand Bar -->
+  <header class="topbar">
+    <div class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      Mindfulness with Muskan
+    </div>
+    <span class="location-pill">Live · IST</span>
+  </header>
+
+  <!-- Hero Section with Scalloped Rajasthani Jharokha Arch + Portrait -->
+  <section class="hero">
+    <div class="arch-stage">
+      <svg class="arch-svg" viewBox="0 0 346 404" width="100%" role="img" aria-label="Portrait of Muskan framed inside a scalloped Rajasthani jharokha arch under a rising sun">
+        <defs>
+          <!-- Scalloped Jharokha Inner Arch Clip Path -->
+          <clipPath id="jharokha-clip">
+            <path d="M52 404V212C52 192 64 176 78 168C76 150 90 132 110 128C116 108 136 96 156 98C162 84 184 84 190 98C210 96 230 108 236 128C256 132 270 150 268 168C282 176 294 192 294 212V404Z"/>
+          </clipPath>
+
+          <!-- Warm Sandstone & Terracotta Arch Backdrop -->
+          <linearGradient id="arch-backdrop" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F7DEC0"/>
+            <stop offset="55%" stop-color="#E8C6A3"/>
+            <stop offset="100%" stop-color="#D49E72"/>
+          </linearGradient>
+
+          <!-- Warm Editorial Portrait Vignette -->
+          <linearGradient id="portrait-vignette" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C84B31" stop-opacity="0.06"/>
+            <stop offset="68%" stop-color="#1D2432" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#1D2432" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Rising Saffron Sun & Mandala Halo -->
+        <circle class="sun-halo" cx="173" cy="38" r="34" fill="#E59A24" opacity="0.24"/>
+        <circle class="mandala-ring" cx="173" cy="38" r="33" fill="none" stroke="#C84B31" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.65"/>
+        <circle class="sun-disc" cx="173" cy="38" r="24" fill="#E59A24"/>
+
+        <!-- Floating Lotus / Starlight Motes -->
+        <g class="mote-1" fill="#E59A24">
+          <path d="M40 112L42.5 118.5L49 121L42.5 123.5L40 130L37.5 123.5L31 121L37.5 118.5Z"/>
+        </g>
+        <g class="mote-2" fill="#C84B31" opacity="0.75">
+          <path d="M308 102L310 107L315 109L310 111L308 116L306 111L301 109L306 107Z"/>
+        </g>
+        <circle class="mote-3" cx="28" cy="240" r="3.5" fill="#E59A24" opacity="0.8"/>
+        <circle class="mote-1" cx="320" cy="256" r="3" fill="#C84B31" opacity="0.65"/>
+
+        <!-- Outer Architectural Arch -->
+        <path class="arch-draw-outer" pathLength="1" d="M12 404V194A161 161 0 0 1 334 194V404" fill="none" stroke="#C84B31" stroke-width="2.25"/>
+
+        <!-- Middle Breathing Saffron Arch -->
+        <g class="arch-breathe">
+          <path class="arch-draw-inner" pathLength="1" d="M32 404V194A141 141 0 0 1 314 194V404" fill="none" stroke="#E59A24" stroke-width="3.5"/>
+        </g>
+
+        <!-- Clipped Portrait Frame (Illustrated Avatar Fallback + Live Yoga Instructor Photo) -->
+        <g class="portrait-reveal" clip-path="url(#jharokha-clip)">
+          <!-- Warm Arch Base -->
+          <rect x="48" y="80" width="250" height="328" fill="url(#arch-backdrop)"/>
+
+          <!-- Sunburst Rays Behind Avatar -->
+          <circle cx="173" cy="212" r="96" fill="#FFFDF9" opacity="0.34"/>
+          <circle cx="173" cy="212" r="68" fill="#FBEBD0" opacity="0.6"/>
+
+          <!-- Bespoke Illustrated Yoga Avatar (Immediate Render & Graceful Fallback) -->
+          <g aria-hidden="true">
+            <!-- Shoulders & Kurta / Yoga Top -->
+            <path d="M98 404C102 336 132 308 173 308C214 308 244 336 248 404Z" fill="#C84B31"/>
+            <path d="M148 310L173 346L198 310" fill="none" stroke="#FBEBD0" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Neck -->
+            <rect x="161" y="274" width="24" height="40" rx="12" fill="#D59B72"/>
+            <!-- Hair Back -->
+            <path d="M128 228C128 186 148 168 173 168C198 168 218 186 218 228C218 268 210 296 196 306H150C136 296 128 268 128 228Z" fill="#1D2432"/>
+            <!-- Face -->
+            <path d="M141 224C141 198 155 184 173 184C191 184 205 198 205 224C205 252 191 274 173 274C155 274 141 252 141 224Z" fill="#E3AC84"/>
+            <!-- Hair Parting -->
+            <path d="M140 222C142 194 158 182 173 188C188 182 204 194 206 222C200 202 186 196 173 198C160 196 146 202 140 222Z" fill="#1D2432"/>
+            <!-- Bindi -->
+            <circle cx="173" cy="218" r="2.6" fill="#C84B31"/>
+            <!-- Serene Closed Eyes & Smile -->
+            <path d="M153 227C157 231 163 231 167 227" fill="none" stroke="#1D2432" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M179 227C183 231 189 231 193 227" fill="none" stroke="#1D2432" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M164 249C169 254 177 254 182 249" fill="none" stroke="#9C4535" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Anjali Mudra (Prayer Hands) -->
+            <path d="M162 362C162 338 168 326 173 322C178 326 184 338 184 362L173 376Z" fill="#E3AC84" stroke="#B97D56" stroke-width="1.5"/>
+          </g>
+
+          <!-- High-Resolution Yoga Portrait with Subtle Ken Burns Breathing -->
+          <g class="portrait-kenburns">
+            <image
+              href="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=720&q=85"
+              x="44"
+              y="84"
+              width="258"
+              height="324"
+              preserveAspectRatio="xMidYMid slice"
+            />
+          </g>
+
+          <!-- Editorial Warm Vignette Overlay -->
+          <rect x="48" y="80" width="250" height="328" fill="url(#portrait-vignette)"/>
+        </g>
+
+        <!-- Crisp Inner Jharokha Rim Highlight -->
+        <path class="portrait-reveal" d="M52 404V212C52 192 64 176 78 168C76 150 90 132 110 128C116 108 136 96 156 98C162 84 184 84 190 98C210 96 230 108 236 128C256 132 270 150 268 168C282 176 294 192 294 212V404" fill="none" stroke="#FFFDF9" stroke-width="2" opacity="0.85"/>
+      </svg>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="line-mask"><span class="line-text" style="animation-delay:0.85s">Get stronger,</span></span>
+      <span class="line-mask"><span class="line-text" style="animation-delay:1.0s"><em>one batch</em></span></span>
+      <span class="line-mask"><span class="line-text" style="animation-delay:1.15s">at a time.</span></span>
+    </h1>
+
+    <p class="hero-sub rise-in" style="animation-delay:1.35s">
+      Live yoga and simple nutrition for women, taught by Muskan Kariwal. Miss Rajasthan RU, ex-corporate, now a full-time yoga teacher.
+    </p>
+
+    <div class="cta-stack">
+      <a class="btn btn-primary rise-in" href="#batches" style="animation-delay:1.5s">Enroll with UPI</a>
+      <a class="btn btn-secondary rise-in" href="#whatsapp" style="animation-delay:1.65s">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/>
+        </svg>
+        Ask on WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- Continuous Marquee Band -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Yoga</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Nutrition</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Strength for women</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Miss Rajasthan RU</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+      </div>
+      <div class="marquee-group">
+        <span>Yoga</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Nutrition</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Strength for women</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+        <span>Miss Rajasthan RU</span>
+        <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 0L9 5L14 7L9 9L7 14L5 9L0 7L5 5Z" fill="#E59A24"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <h2 class="section-heading reveal">How it works</h2>
+
+    <div class="step-row reveal">
+      <div class="step-badge">1</div>
+      <div>
+        <div class="step-title">Pick your batch</div>
+        <div class="step-desc">Choose the timing that fits your day.</div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-badge">2</div>
+      <div>
+        <div class="step-title">Pay by UPI</div>
+        <div class="step-desc">Your seat is confirmed instantly.</div>
+      </div>
+    </div>
+
+    <div class="step-row reveal">
+      <div class="step-badge">3</div>
+      <div>
+        <div class="step-title">Get your class link on WhatsApp</div>
+        <div class="step-desc">Muskan’s team adds you to the batch group.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Choose Your Batch -->
+  <section id="batches" class="batches-section">
+    <h2 class="section-heading reveal">Choose your batch</h2>
+
+    <div class="batch-card reveal">
+      <div class="batch-header">
+        <div class="batch-icon batch-icon-morning">
+          <svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#1D2432" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>
+          </svg>
+        </div>
+        <div class="batch-name">Morning batch</div>
+        <div class="batch-fee">₹[FEE]</div>
+      </div>
+      <div class="batch-meta">
+        [Days], [TIME] IST<br>
+        Starts [START DATE]<br>
+        [SEATS] seats left
+      </div>
+      <a class="btn btn-primary batch-btn" href="#upi">Join morning batch</a>
+    </div>
+
+    <div class="batch-card reveal">
+      <div class="batch-header">
+        <div class="batch-icon batch-icon-evening">
+          <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1D2432" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>
+          </svg>
+        </div>
+        <div class="batch-name">Evening batch</div>
+        <div class="batch-fee">₹[FEE]</div>
+      </div>
+      <div class="batch-meta">
+        [Days], [TIME] IST<br>
+        Starts [START DATE]<br>
+        [SEATS] seats left
+      </div>
+      <a class="btn btn-primary batch-btn" href="#upi">Join evening batch</a>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <h2 class="section-heading reveal">What students say</h2>
+
+    <div class="quote-card quote-kumkum reveal">
+      <p class="quote-text">“[Student quote about how they feel after the course]”</p>
+      <div class="quote-author">[Student name], [city]</div>
+    </div>
+
+    <div class="quote-card quote-kohl reveal">
+      <p class="quote-text">“[Student quote about the teaching or the batch]”</p>
+      <div class="quote-author">[Student name], [city]</div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <h2 class="section-heading reveal">Before you ask</h2>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">What is the fee?</div>
+      <div class="faq-a">₹[FEE] for the full course. Pay by UPI in under a minute.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">Is it beginner friendly?</div>
+      <div class="faq-a">[CONFIRM LEVEL]. Not sure? Send Muskan a message on WhatsApp.</div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">What if I miss a class?</div>
+      <div class="faq-a">[REPLAY POLICY]</div>
+    </div>
+  </section>
+
+  <!-- Footer Dome -->
+  <footer id="whatsapp" class="footer-dome">
+    <svg class="footer-sun" aria-hidden="true" viewBox="0 0 200 100" width="200" height="100">
+      <circle class="sun-disc" cx="100" cy="100" r="62" fill="#E59A24"/>
+    </svg>
+    <h2 class="footer-title">Ready for your first class?</h2>
+    <a class="btn btn-primary btn-pulse" href="#upi">Enroll with UPI</a>
+    <a class="btn btn-footer-outline" href="#wa">Ask on WhatsApp first</a>
+    <p class="preview-credit">Design preview by [YOUR NAME]</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+
+    items.forEach(el => observer.observe(el));
+  })();
+</script>
+
+</body>
+</html>
+
+```
