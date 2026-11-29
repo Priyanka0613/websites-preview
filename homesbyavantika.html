@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E9E0D2">
+<meta name="robots" content="noindex, nofollow">
+<title>Homes by Avantika – Curated collectible artistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#E9E0D2;--paper:#F5F0E7;--ink:#211C18;--oxide:#A8502F;--clay:#C98F6B;--moss:#6F7457;--muted:#6B6258;--line:#D3C7B4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--paper)}
+body{font-family:'Hanken Grotesk',sans-serif;color:var(--ink);font-size:16px;line-height:1.55;padding-bottom:calc(96px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--oxide);outline-offset:3px}
+h1,h2,h3{font-family:'Gloock',serif;font-weight:400;margin:0;letter-spacing:-0.01em}
+.wrap{max-width:520px;margin:0 auto;overflow-x:hidden;background:var(--paper)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;font-weight:600;font-size:16px;transition:transform .2s ease;border:0;font-family:inherit;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:scale(.97)}
+.dark{background:var(--ink);color:var(--paper)}
+.oxide{background:var(--oxide);color:#fff}
+.ghost{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 22px 0;font-family:'Gloock',serif;font-size:17px}
+.top small{font-family:'Hanken Grotesk',sans-serif;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:26px 22px 0}
+.hero h1{font-size:clamp(38px,11vw,50px);line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--oxide)}
+.mask{display:block;overflow:hidden}
+.line{display:block;animation:lineUp 1.3s cubic-bezier(.22,1,.36,1) both}
+.fade{animation:fadeUp 1.4s cubic-bezier(.22,1,.36,1) both}
+.hero p{color:var(--muted);font-size:17px;margin:16px 0 22px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;letter-spacing:.04em}
+.stage{margin:26px 14px 0;border-radius:200px 200px 28px 28px;background:linear-gradient(180deg,#D9C4AC,#C98F6B);height:340px;position:relative;overflow:hidden;animation:fadeUp 1.5s .4s cubic-bezier(.22,1,.36,1) both}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.float{animation:bob 7s ease-in-out 3;transform-origin:center}
+.cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(33,28,24,.7)}
+.sec{padding:60px 22px 0}
+.sec h2{font-size:30px;line-height:1.1;margin-bottom:8px}
+.lede{color:var(--muted);margin:0 0 20px}
+.chips{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:9px 16px;font:600 14px 'Hanken Grotesk',sans-serif;color:var(--ink);cursor:pointer;min-height:44px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.item{display:flex;flex-direction:column;gap:6px;transition:transform .3s ease}
+.item:hover{transform:translateY(-4px)}
+.tile{border-radius:22px;aspect-ratio:4/5;position:relative;overflow:hidden}
+.tile svg{width:100%;height:100%;display:block}
+.badge{position:absolute;top:10px;left:10px;background:var(--paper);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px}
+.badge.sold{background:var(--ink);color:var(--paper)}
+.item h3{font-size:18px;line-height:1.2;margin-top:4px}
+.item small{color:var(--muted);font-size:13.5px;line-height:1.3}
+.item a.ask{margin-top:4px;font-weight:700;font-size:14px;color:var(--oxide);display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.item.hide{display:none}
+.band{background:var(--ink);color:var(--paper);margin:64px 12px 0;border-radius:34px;padding:34px 24px 26px;background-image:radial-gradient(80% 50% at 100% 0%,rgba(168,80,47,.45),transparent 70%)}
+.band h2{margin-bottom:8px}
+.band p{color:#CFC5B6;margin:0 0 18px}
+.pts{display:flex;flex-direction:column;gap:0;margin-bottom:18px}
+.pts div{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(245,240,231,.16);font-size:15.5px}
+.pts b{font-family:'Gloock',serif;font-weight:400;color:var(--clay);font-size:20px;width:26px;flex:none}
+.about{display:flex;gap:18px;align-items:center}
+.circ{flex:none;width:110px;height:110px;border-radius:50%;background:var(--moss);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;color:var(--paper);padding:10px}
+.visit{border:1px solid var(--line);border-radius:28px;padding:22px;background:var(--stone)}
+.visit b{font-family:'Gloock',serif;font-weight:400;font-size:19px;display:block;margin-bottom:4px}
+.bar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),496px);display:flex;gap:8px;padding:8px;border:1px solid rgba(33,28,24,.12);border-radius:999px;background:rgba(245,240,231,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 20px 44px -18px rgba(33,28,24,.5);z-index:5}
+.bar a{flex:1;min-height:48px;font-size:15px}
+footer{margin-top:64px;background:var(--ink);color:#CFC5B6;padding:30px 22px;font-size:14px;line-height:1.6;text-align:center}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes fadeUp{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top"><span>Homes by Avantika</span><small>Faridabad</small></div>
+
+<header class="hero">
+<h1>
+<span class="mask"><span class="line" style="animation-delay:.2s">Collectible</span></span>
+<span class="mask"><span class="line" style="animation-delay:.35s">art for <em>elevated</em></span></span>
+<span class="mask"><span class="line" style="animation-delay:.5s">homes.</span></span>
+</h1>
+<p class="fade" style="animation-delay:.8s">Handcrafted, curated pieces you can see, price and enquire about in one place.</p>
+<div class="tags fade" style="animation-delay:.95s"><span>Handcrafted</span><span>Curated</span><span>Collectible</span></div>
+<div class="fade" style="display:flex;flex-direction:column;gap:12px;animation-delay:1.05s">
+<a class="btn dark" href="#collection">Browse the collection</a>
+<a class="btn ghost" href="#enquire">Enquire about a piece</a>
+</div>
+</header>
+
+<div class="stage" role="img" aria-label="Illustration of three sculptural objects on a plinth">
+<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMax slice">
+<circle cx="200" cy="140" r="100" fill="rgba(245,240,231,.28)"/>
+<g class="float">
+<path d="M150 260C130 230 130 170 160 140C165 120 175 112 180 104H220C225 112 235 120 240 140C270 170 270 230 250 260Z" fill="#211C18"/>
+<path d="M175 98h50v10h-50z" fill="#211C18"/>
+<path d="M165 150C160 190 164 225 172 250" stroke="rgba(245,240,231,.28)" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+<g><path d="M60 262c0-30 20-52 44-52s44 22 44 52z" fill="#F5F0E7"/><path d="M52 262h104" stroke="#211C18" stroke-width="3"/></g>
+<g><circle cx="318" cy="238" r="26" fill="#A8502F"/><circle cx="318" cy="198" r="18" fill="#6F7457"/><circle cx="318" cy="170" r="11" fill="#F5F0E7"/></g>
+<rect x="0" y="262" width="400" height="80" fill="#211C18"/>
+<rect x="0" y="262" width="400" height="4" fill="rgba(245,240,231,.2)"/>
+</svg>
+<div class="cap">Handcrafted · Curated · Collectible</div>
+</div>
+
+<section class="sec" id="collection">
+<h2>The collection</h2>
+<p class="lede">See what's available now and what has already found a home.</p>
+<div class="chips" role="group" aria-label="Filter pieces">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="avail" aria-pressed="false">Available</button>
+<button class="chip" data-f="sold" aria-pressed="false">Sold</button>
+</div>
+<div class="grid">
+
+<div class="item" data-s="avail"><div class="tile" style="background:#D9C4AC"><span class="badge">Available</span>
+<svg viewBox="0 0 160 200"><path d="M62 170C44 150 46 110 66 92C70 80 74 74 76 66h8c2 8 6 14 10 26 20 18 22 58 4 78z" fill="#211C18"/><rect x="68" y="58" width="24" height="8" fill="#211C18"/><rect x="0" y="170" width="160" height="30" fill="rgba(33,28,24,.14)"/></svg></div>
+<h3>Ridge Vase</h3><small>[H × W cm] · [material]</small><small>₹ [price]</small>
+<a class="ask" href="#enquire" data-p="Ridge Vase">Enquire →</a></div>
+
+<div class="item" data-s="avail"><div class="tile" style="background:#C98F6B"><span class="badge">Available</span>
+<svg viewBox="0 0 160 200"><path d="M24 118h112c0 34-26 54-56 54s-56-20-56-54z" fill="#F5F0E7"/><ellipse cx="80" cy="118" rx="56" ry="10" fill="#E9E0D2"/><ellipse cx="80" cy="118" rx="44" ry="6" fill="#A8502F"/><rect x="0" y="170" width="160" height="30" fill="rgba(33,28,24,.14)"/></svg></div>
+<h3>Dune Bowl</h3><small>[H × W cm] · [material]</small><small>₹ [price]</small>
+<a class="ask" href="#enquire" data-p="Dune Bowl">Enquire →</a></div>
+
+<div class="item" data-s="sold"><div class="tile" style="background:#B9BCA3"><span class="badge sold">Sold</span>
+<svg viewBox="0 0 160 200"><path d="M40 170V96c0-34 80-34 80 0v74h-26V98c0-16-28-16-28 0v72z" fill="#211C18"/><circle cx="80" cy="56" r="14" fill="#A8502F"/><rect x="0" y="170" width="160" height="30" fill="rgba(33,28,24,.14)"/></svg></div>
+<h3>Arch Totem</h3><small>[H × W cm] · [material]</small><small>Found a home</small>
+<a class="ask" href="#enquire" data-p="a piece like the Arch Totem">Ask for similar →</a></div>
+
+<div class="item" data-s="avail"><div class="tile" style="background:#E2D3BC"><span class="badge">Available</span>
+<svg viewBox="0 0 160 200"><circle cx="80" cy="140" r="30" fill="#A8502F"/><circle cx="80" cy="98" r="22" fill="#6F7457"/><circle cx="80" cy="66" r="14" fill="#211C18"/><rect x="0" y="170" width="160" height="30" fill="rgba(33,28,24,.14)"/></svg></div>
+<h3>Pebble Stack</h3><small>[H × W cm] · [material]</small><small>₹ [price]</small>
+<a class="ask" href="#enquire" data-p="Pebble Stack">Enquire →</a></div>
+
+<div class="item" data-s="sold"><div class="tile" style="background:#211C18"><span class="badge">Sold</span>
+<svg viewBox="0 0 160 200"><circle cx="80" cy="92" r="52" fill="none" stroke="#C98F6B" stroke-width="10"/><circle cx="80" cy="92" r="28" fill="#F5F0E7"/><rect x="62" y="150" width="36" height="20" fill="#C98F6B"/></svg></div>
+<h3>Halo Plate</h3><small>[H × W cm] · [material]</small><small>Found a home</small>
+<a class="ask" href="#enquire" data-p="a piece like the Halo Plate">Ask for similar →</a></div>
+
+<div class="item" data-s="avail"><div class="tile" style="background:#D3C7B4"><span class="badge">Available</span>
+<svg viewBox="0 0 160 200"><rect x="52" y="64" width="56" height="106" rx="6" fill="#211C18"/><rect x="62" y="64" width="36" height="14" fill="#A8502F"/><path d="M80 40c-8 8-8 14 0 22c8-8 8-14 0-22z" fill="#C98F6B"/><rect x="0" y="170" width="160" height="30" fill="rgba(33,28,24,.14)"/></svg></div>
+<h3>Monolith Holder</h3><small>[H × W cm] · [material]</small><small>₹ [price]</small>
+<a class="ask" href="#enquire" data-p="Monolith Holder">Enquire →</a></div>
+
+</div>
+</section>
+
+<section class="band" id="enquire">
+<h2>Find your piece</h2>
+<p>Tell Avantika three things and she'll send recommendations.</p>
+<div class="pts">
+<div><b>1</b>Your location</div>
+<div><b>2</b>Your budget</div>
+<div><b>3</b>The kind of art you love</div>
+</div>
+<a id="mail" class="btn oxide" href="mailto:sales@homesbyavantika.com?subject=Enquiry%20from%20your%20website&body=Hi%20Avantika%2C%0A%0ALocation%3A%20%0ABudget%3A%20%0AType%20of%20art%3A%20%0A%0AThank%20you!">Email your enquiry</a>
+<a class="btn ghost" style="margin-top:10px;color:var(--paper);border-color:rgba(245,240,231,.5)" href="https://ig.me/m/homes_by_avantika">Message on Instagram</a>
+</section>
+
+<section class="sec">
+<div class="about">
+<div class="circ" role="img" aria-label="Placeholder for Avantika’s photo">[Avantika’s photo]</div>
+<div><h2 style="font-size:24px;margin-bottom:8px">Curated by Avantika</h2><div style="color:var(--muted);line-height:1.5">[2 lines on how she finds and chooses each piece and the makers behind them.]</div></div>
+</div>
+</section>
+
+<section class="sec">
+<div class="visit"><b>Visit</b>1442 Sector 14, Faridabad<br><span style="color:var(--muted)">sales@homesbyavantika.com</span></div>
+</section>
+
+<footer>Design preview by Priyanka</footer>
+</div>
+
+<nav class="bar" aria-label="Quick actions">
+<a class="btn dark" href="#collection">Collection</a>
+<a class="btn oxide" href="#enquire">Enquire</a>
+</nav>
+
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip'),items=document.querySelectorAll('.item');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed','false')});
+    c.setAttribute('aria-pressed','true');
+    var f=c.getAttribute('data-f');
+    items.forEach(function(i){i.classList.toggle('hide',f!=='all'&&i.getAttribute('data-s')!==f)});
+  })});
+  var m=document.getElementById('mail');
+  document.querySelectorAll('.ask').forEach(function(a){a.addEventListener('click',function(){
+    var p=a.getAttribute('data-p');
+    m.href='mailto:sales@homesbyavantika.com?subject='+encodeURIComponent('Enquiry: '+p)+'&body='+encodeURIComponent('Hi Avantika,\n\nI am interested in '+p+'.\n\nLocation: \nBudget: \nType of art: \n\nThank you!');
+  })});
+})();
+</script>
+</body>
+</html>
