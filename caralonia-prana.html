@@ -105,6 +105,54 @@ footer{margin-top:64px;border-top:1px solid rgba(201,166,208,.2)}
 .line{animation-duration:1.3s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 .fade{animation-duration:1.4s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.css">
+<style>
+/* 3D scroll motion layer. Every rule is scoped to .m3d, which JS adds only
+   when the libraries load and the visitor allows motion. */
+.wrap{overflow-x:clip}
+.m3d{scroll-behavior:auto}
+.m3d .hero{perspective:900px;transform-origin:50% 100%}
+.m3d .hero>*{position:relative;z-index:1}
+.stars{position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none;z-index:0!important}
+.m3d .bowl{perspective:700px;transform-style:preserve-3d}
+.m3d .bowl .ring{display:none}
+.m3d .portrait{animation:none}
+.m3d .bowl{height:292px}
+.m3d .portrait{top:-18px}
+.lotus{position:absolute;left:50%;top:calc(50% - 18px);width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.lotus svg{position:absolute;left:-150px;top:-150px;width:300px;height:300px;overflow:visible}
+.cue{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--orchid)}
+.breath{height:420vh;margin-top:72px;position:relative;background:var(--lagoon);color:var(--mist);border-radius:48px}
+.breath-view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px 24px 100px;text-align:center}
+.breath h2{font-size:15px;font-weight:500;letter-spacing:.02em;color:var(--orchid)}
+.breath-stage{position:relative;width:300px;height:min(320px,42vh);perspective:800px}
+.breath-stage .lotus{top:50%}
+.breath-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(224,174,78,.28),rgba(201,166,208,.1) 35%,transparent 65%)}
+.breath .lotus path{fill-opacity:.24;stroke-opacity:.95;stroke-width:1.3}
+.breath-steps{position:relative;width:100%;height:112px}
+.breath-step{position:absolute;inset:0}
+.breath-step b{display:block;font-family:'Unbounded',sans-serif;font-weight:500;font-size:28px;letter-spacing:-0.035em;margin-bottom:8px}
+.breath-step span{color:#BFD3CC;font-size:17px}
+.m3d .panel{position:relative;overflow:hidden;transform-origin:50% 0}
+.m3d .panel>*{position:relative;z-index:1}
+.m3d .rows3d{perspective:800px}
+.m3d .row{transform-origin:50% 0;backface-visibility:hidden}
+.m3d h2 .w{display:inline-block;transform-origin:50% 100%}
+.m3d .stack{perspective:1000px;transform-origin:50% 0}
+.m3d .stack .event{transition:none;margin-bottom:0}
+.m3d .stack-gap{height:20px}
+.m3d.can-stack .stack-gap{height:110px}
+.m3d.can-stack .stack-tail{height:56px}
+.m3d.can-stack .stack{position:sticky;top:18px}
+.m3d.can-stack .stack.second{top:36px}
+.m3d .media svg{transform:scale(1.08)}
+.m3d .about,.m3d .quotewrap{perspective:800px}
+.banner{position:relative}
+.strike{position:absolute;inset:0;width:100%;border:0;background:transparent;color:var(--mist);font:500 13px 'Figtree',sans-serif;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px 14px;cursor:pointer;border-radius:26px}
+.strike:focus-visible{outline:3px solid var(--brass);outline-offset:-3px}
+.wave{position:absolute;left:50%;top:60%;width:90px;height:26px;margin:-13px 0 0 -45px;border:1.5px solid var(--brass);border-radius:50%;pointer-events:none;animation:wave 2.6s ease-out forwards;opacity:0}
+@keyframes wave{0%{transform:scale(.6);opacity:.9}100%{transform:scale(4.4);opacity:0}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -211,6 +259,321 @@ footer{margin-top:64px;border-top:1px solid rgba(201,166,208,.2)}
     var d=Math.ceil((new Date(els[i].getAttribute('data-days')+'T00:00:00')-now)/86400000);
     if(d>0){els[i].textContent=d+' days to go';}
   }
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+  /* If a library fails to load, or the visitor prefers reduced motion,
+     the page stays exactly as the static version. */
+  if(!window.gsap||!window.ScrollTrigger)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+
+  var root=document.documentElement;
+  root.classList.add('m3d');
+  gsap.registerPlugin(ScrollTrigger);
+
+  var $=function(s,c){return (c||document).querySelector(s)};
+  var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var fine=window.matchMedia('(pointer: fine)').matches;
+
+  if(window.Lenis){
+    var lenis=new Lenis({lerp:0.09,wheelMultiplier:0.95,anchors:true});
+    lenis.on('scroll',ScrollTrigger.update);
+    gsap.ticker.add(function(t){lenis.raf(t*1000)});
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* Scroll-linked tween. clamp() keeps the end reachable near the page edges. */
+  function scrub(target,from,to,trigger,start,end){
+    to.ease=to.ease||'none';
+    to.scrollTrigger={trigger:trigger,start:'clamp('+start+')',end:'clamp('+end+')',scrub:0.9};
+    return gsap.fromTo(target,from,to);
+  }
+
+  /* ---------- depth particles (hero and soundbath panel) ---------- */
+  function depthField(host,count){
+    var c=document.createElement('canvas');
+    c.className='stars';c.setAttribute('aria-hidden','true');
+    host.insertBefore(c,host.firstChild);
+    var x=c.getContext('2d'),w=0,h=0,seen=false,pts=[],travel=0,drift=0;
+    for(var i=0;i<count;i++)pts.push({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),o:i%3===0});
+    function size(){
+      var d=Math.min(window.devicePixelRatio||1,2);
+      w=host.clientWidth;h=host.clientHeight;
+      c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);
+    }
+    function draw(){
+      if(!seen)return;
+      drift+=0.0006;
+      x.clearRect(0,0,w,h);
+      for(var i=0;i<pts.length;i++){
+        var p=pts[i],z=((p.z-travel-drift)%1+1)%1,k=1/(z*1.6+0.35);
+        var px=w/2+p.x*w*0.45*k,rise=((p.y+1)/2-drift*(1.6-z)+10)%1,py=h*0.4+(rise*2-1)*h*0.4*k;
+        x.globalAlpha=Math.min(1,(1-z)*1.4)*Math.min(1,z*6)*Math.min(1,Math.sin(rise*3.1416)*3)*0.65;
+        x.fillStyle=p.o?'#C9A6D0':'#E0AE4E';
+        x.beginPath();x.arc(px,py,Math.max(0.5,1.5*k),0,6.283);x.fill();
+      }
+    }
+    size();
+    ScrollTrigger.addEventListener('refresh',size);
+    ScrollTrigger.create({trigger:host,start:'top bottom',end:'bottom top',
+      onToggle:function(s){seen=s.isActive},
+      onRefresh:function(s){seen=s.isActive},
+      onUpdate:function(s){travel=s.progress*0.9}});
+    gsap.ticker.add(draw);
+  }
+
+  /* ---------- lotus: layered petal rings, each at its own depth ---------- */
+  var NS='http://www.w3.org/2000/svg';
+  function lotus(){
+    var box=document.createElement('div');
+    box.className='lotus';box.setAttribute('aria-hidden','true');
+    var rings=[
+      /* petals, length, half width, offset angle, colour, fill, depth */
+      [16,146,24,0,'#C9A6D0',0.07,-50],
+      [12,126,28,15,'#C9A6D0',0.14,-25],
+      [8,106,30,0,'#E0AE4E',0.16,0]
+    ].map(function(r){
+      var svg=document.createElementNS(NS,'svg');
+      svg.setAttribute('viewBox','-150 -150 300 300');
+      var petals=[];
+      for(var i=0;i<r[0];i++){
+        var turn=document.createElementNS(NS,'g'),path=document.createElementNS(NS,'path');
+        turn.setAttribute('transform','rotate('+(i*360/r[0]+r[3])+')');
+        path.setAttribute('d','M0 -34C'+r[2]+' '+(-r[1]*0.45)+' '+r[2]*0.8+' '+(-r[1]*0.78)+' 0 '+(-r[1])+
+          'C'+(-r[2]*0.8)+' '+(-r[1]*0.78)+' '+(-r[2])+' '+(-r[1]*0.45)+' 0 -34Z');
+        path.setAttribute('fill',r[4]);path.setAttribute('fill-opacity',r[5]);
+        path.setAttribute('stroke',r[4]);path.setAttribute('stroke-opacity','.75');
+        turn.appendChild(path);svg.appendChild(turn);petals.push(path);
+      }
+      box.appendChild(svg);
+      gsap.set(svg,{z:r[6]});
+      return {svg:svg,petals:petals};
+    });
+    return {box:box,rings:rings,petals:rings.reduce(function(a,r){return a.concat(r.petals)},[])};
+  }
+
+  /* ---------- hero: the lotus opens as you leave ---------- */
+  var hero=$('.hero'),bowl=$('.bowl'),portrait=$('.portrait');
+  depthField(hero,90);
+
+  var heroLotus=lotus(),flower=heroLotus.box;
+  bowl.insertBefore(flower,portrait);
+  gsap.fromTo(heroLotus.petals,{scale:0.35,autoAlpha:0,svgOrigin:'0 0'},
+    {scale:0.88,autoAlpha:1,duration:1.8,delay:0.3,stagger:0.035,ease:'expo.out',
+     onComplete:function(){
+       scrub(heroLotus.petals,{scale:0.88},{scale:1.12,immediateRender:false},hero,'top top','bottom 35%');
+     }});
+  heroLotus.rings.forEach(function(r,i){
+    scrub(r.svg,{rotation:0,z:(i-2)*25},{rotation:(i%2?-1:1)*(24+i*8),z:(i-1)*70},hero,'top top','bottom top');
+  });
+  scrub(flower,{rotationX:0},{rotationX:58},hero,'top top','bottom top');
+
+  /* a slow guided breath around her portrait: 4s in, 4s out */
+  var cue=document.createElement('div');
+  cue.className='cue';cue.setAttribute('aria-hidden','true');cue.textContent='breathe in';
+  bowl.appendChild(cue);
+  var inhale=true;
+  gsap.fromTo([flower,portrait],{scale:0.94},{scale:1.05,duration:4,ease:'sine.inOut',yoyo:true,repeat:-1,
+    onRepeat:function(){inhale=!inhale;cue.textContent=inhale?'breathe in':'breathe out'}});
+  gsap.fromTo(cue,{autoAlpha:0.25},{autoAlpha:1,duration:2,ease:'sine.inOut',yoyo:true,repeat:-1});
+
+  var h1=$('h1',hero),copy=$$('.fade',hero);
+  scrub(portrait,{z:0,rotationY:0,y:0},{z:170,rotationY:28,y:36},hero,'top top','bottom top');
+  scrub(h1,{rotationX:0},{rotationX:24,transformOrigin:'50% 100%',transformPerspective:900},hero,'top top','bottom top');
+  scrub(hero,{scale:1,rotationX:0},{scale:0.9,rotationX:-9,transformPerspective:1000},hero,'bottom 75%','bottom top');
+
+  /* ---------- one breath, driven by scroll ---------- */
+  var breath=document.createElement('section');
+  breath.className='breath';breath.setAttribute('aria-label','A guided breath');
+  var steps=[
+    ['Arrive','Let your shoulders drop.'],
+    ['Inhale','Make a little room.'],
+    ['Exhale','Soften what you can.'],
+    ['Rest','Come back to yourself.']
+  ];
+  breath.innerHTML='<div class="breath-view"><h2>One breath before you choose</h2>'+
+    '<div class="breath-stage"></div><div class="breath-steps">'+
+    steps.map(function(t){return '<div class="breath-step"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('')+
+    '</div></div>';
+  var upcoming=$('#upcoming');
+  upcoming.parentNode.insertBefore(breath,upcoming);
+  var bl=lotus();
+  $('.breath-stage',breath).appendChild(bl.box);
+  var words=$$('.breath-step',breath);
+  gsap.set(words.slice(1),{autoAlpha:0});
+  gsap.set(bl.petals,{scale:0.5,svgOrigin:'0 0'});
+  gsap.set(bl.box,{rotationX:62});
+  bl.rings.forEach(function(r,i){gsap.set(r.svg,{z:(i-2)*8})});
+
+  var tl=gsap.timeline({defaults:{ease:'sine.inOut',duration:1},
+    scrollTrigger:{trigger:breath,start:'top top',end:'bottom bottom',scrub:1}});
+  function say(i,at){
+    tl.to(words[i-1],{autoAlpha:0,rotationX:70,y:-24,duration:0.3,transformPerspective:600},at)
+      .fromTo(words[i],{autoAlpha:0,rotationX:-70,y:24,transformPerspective:600},
+        {autoAlpha:1,rotationX:0,y:0,duration:0.3,immediateRender:false},at+0.25);
+  }
+  /* arrive: the flower lifts off the water to face you */
+  tl.to(bl.box,{rotationX:24},0).to(bl.petals,{scale:0.62},0);
+  /* inhale: full bloom */
+  say(1,0.75);
+  tl.to(bl.petals,{scale:1.1,stagger:{amount:0.4}},1).to(bl.box,{rotationX:0},1);
+  bl.rings.forEach(function(r,i){tl.to(r.svg,{rotation:(i%2?-30:30),z:(i-1)*60,duration:1.4},1)});
+  /* exhale: petals draw back in */
+  say(2,2.25);
+  tl.to(bl.petals,{scale:0.7,stagger:{amount:0.4}},2.5);
+  bl.rings.forEach(function(r,i){tl.to(r.svg,{rotation:0,z:(i-2)*8,duration:1.4},2.5)});
+  /* rest: settles back onto the water */
+  say(3,3.75);
+  tl.to(bl.box,{rotationX:66},3.9).to(bl.petals,{scale:0.92},3.9).to({},{duration:0.5});
+
+  /* ---------- section headings rise out of depth ---------- */
+  $$('h2').forEach(function(h){
+    if(h.closest('.breath'))return;
+    var text=h.firstChild;
+    if(!text||text.nodeType!==3||h.closest('.about'))return;
+    h.setAttribute('aria-label',h.textContent.trim());
+    var frag=document.createDocumentFragment(),words=[];
+    text.textContent.split(/(\s+)/).forEach(function(part){
+      if(!part.trim()){frag.appendChild(document.createTextNode(part));return}
+      var s=document.createElement('span');
+      s.className='w';s.textContent=part;s.setAttribute('aria-hidden','true');
+      frag.appendChild(s);words.push(s);
+    });
+    var holder=document.createElement('span'); /* keeps spaces inside flex headings */
+    holder.appendChild(frag);
+    h.replaceChild(holder,text);
+    scrub(words,{rotationX:-90,y:26,autoAlpha:0,transformPerspective:600},
+      {rotationX:0,y:0,autoAlpha:1,stagger:0.12},h,'top 96%','top 68%');
+  });
+
+  /* ---------- offer rows hinge down into place ---------- */
+  var offer=$('#offer');
+  offer.classList.add('rows3d');
+  $$('.row',offer).forEach(function(r){
+    scrub(r,{rotationX:-78,z:-90,autoAlpha:0},{rotationX:0,z:0,autoAlpha:1},r,'top 98%','top 74%');
+  });
+
+  /* ---------- event cards: 3D deck ---------- */
+  var events=$$('#upcoming .event'),stacks=[],marks=[];
+  events.forEach(function(card,i){
+    var mark=document.createElement('div');mark.className='mark';
+    var stack=document.createElement('div');stack.className='stack'+(i?' second':'');
+    card.parentNode.insertBefore(mark,card);
+    card.parentNode.insertBefore(stack,card);
+    stack.appendChild(card);
+    if(i<events.length-1){
+      var gap=document.createElement('div');gap.className='stack-gap';
+      stack.parentNode.insertBefore(gap,stack.nextSibling);
+    }
+    stacks.push(stack);marks.push(mark);
+
+    scrub(card,{rotationX:38,z:-220,y:60,transformPerspective:1000,transformOrigin:'50% 100%'},
+      {rotationX:0,z:0,y:0},mark,'top bottom','top 45%');
+
+    /* layers inside each illustration move at different depths */
+    var layers=$$('.media svg>*',card);
+    layers.forEach(function(l,n){
+      if(n===0)return; /* sky stays still */
+      var depth=n===1?-26:Math.max(0,20-n*3);
+      scrub(l,{y:depth},{y:-depth*0.5},mark,'top bottom','top top');
+    });
+  });
+
+  var tail=document.createElement('div');tail.className='stack-tail';
+  $('#upcoming').appendChild(tail);
+
+  function fitStack(){
+    var tallest=Math.max.apply(null,events.map(function(e){return e.offsetHeight}));
+    root.classList.toggle('can-stack',window.innerHeight>=tallest+130);
+  }
+  fitStack();
+  ScrollTrigger.addEventListener('refreshInit',fitStack);
+
+  if(stacks.length>1){
+    gsap.fromTo(stacks[0],{scale:1,rotationX:0},{scale:0.9,rotationX:-12,ease:'none',
+      scrollTrigger:{trigger:marks[1],start:'top 75%',end:'top 40px',scrub:0.9}});
+  }
+
+  /* ---------- soundbaths panel swings up, rows turn in ---------- */
+  var panel=$('.panel');
+  depthField(panel,60);
+  scrub(panel,{rotationX:24,scale:0.9,transformPerspective:1100},{rotationX:0,scale:1},panel,'top bottom','top 40%');
+  var banner=$('.banner svg',panel);
+  $$('g ellipse',banner).forEach(function(e,i){
+    scrub(e,{scale:0.35,autoAlpha:0,transformOrigin:'50% 50%'},{scale:1.12,autoAlpha:1},panel,'top '+(85-i*8)+'%','top '+(20-i*6)+'%');
+  });
+  $$('.sb',panel).forEach(function(r,i){
+    scrub(r,{rotationY:i%2?38:-38,x:i%2?50:-50,autoAlpha:0,transformPerspective:700},
+      {rotationY:0,x:0,autoAlpha:1},r,'top 98%','top 76%');
+  });
+
+  /* ---------- about, quote, contact ---------- */
+  var about=$('.about');
+  scrub($('.photo',about),{rotationY:-100,z:-120,autoAlpha:0},{rotationY:0,z:0,autoAlpha:1},about,'top 95%','top 55%');
+  scrub(about.lastElementChild,{x:40,autoAlpha:0},{x:0,autoAlpha:1},about,'top 90%','top 60%');
+
+  var quote=$('.quote');
+  quote.parentNode.classList.add('quotewrap');
+  scrub(quote,{rotationX:46,z:-180,autoAlpha:0},{rotationX:0,z:0,autoAlpha:1},quote.parentNode,'top 92%','top 50%');
+
+  var contact=$('#contact');
+  scrub($$('p,.btn',contact),{y:40,autoAlpha:0},{y:0,autoAlpha:1,stagger:0.15},contact,'top 90%','top 68%');
+  $$('#contact .btn').forEach(function(b){b.style.transition='none'});
+
+  /* ---------- pointer tilt (mouse only) ---------- */
+  if(fine){
+    var tiltY=gsap.quickTo(flower,'rotationY',{duration:0.7,ease:'power3.out'});
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      tiltY((e.clientX-r.left-r.width/2)/r.width*28);
+    });
+    hero.addEventListener('pointerleave',function(){tiltY(0)});
+    events.forEach(function(card){
+      var ry=gsap.quickTo(card,'rotationY',{duration:0.5,ease:'power3.out'});
+      card.addEventListener('pointermove',function(e){
+        var r=card.getBoundingClientRect();
+        ry((e.clientX-r.left-r.width/2)/r.width*8);
+      });
+      card.addEventListener('pointerleave',function(){ry(0)});
+    });
+  }
+
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script>
+/* Tap the bowl: a short singing-bowl tone made in the browser. Plays only on tap. */
+(function(){
+  var banner=document.querySelector('.banner'),Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!banner||!Ctx)return;
+  var audio,btn=document.createElement('button');
+  btn.type='button';btn.className='strike';btn.textContent='Tap to hear the bowl';
+  btn.setAttribute('aria-label','Play a singing bowl tone');
+  banner.appendChild(btn);
+  btn.addEventListener('click',function(){
+    audio=audio||new Ctx();audio.resume();
+    var t=audio.currentTime;
+    /* frequency, loudness, ring time; close pairs give the slow shimmer */
+    [[220,.16,7],[221.4,.12,7],[607,.06,5],[610,.04,5],[1188,.025,3]].forEach(function(n){
+      var o=audio.createOscillator(),g=audio.createGain();
+      o.frequency.value=n[0];
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(n[1],t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+n[2]);
+      o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+n[2]);
+    });
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    [0,0.5,1].forEach(function(delay){
+      var w=document.createElement('i');w.className='wave';w.style.animationDelay=delay+'s';
+      banner.appendChild(w);
+      w.addEventListener('animationend',function(){w.remove()});
+    });
+  });
 })();
 </script>
 </body>
